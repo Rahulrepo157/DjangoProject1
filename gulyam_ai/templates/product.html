@@ -4,8 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>gulyam_ai - Products</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/font-awesome.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <style>
+        :root {
+            /* ENHANCEMENT: Define a smoother, custom easing curve for animations */
+            --animation-timing-apple: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
         @keyframes moveGradient {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
@@ -15,15 +20,13 @@
         body {
             margin: 0;
             font-family: 'Arial', sans-serif;
-            /* Enhanced background: Animated subtle gradient */
             background: linear-gradient(-45deg, #000000, #050a1a, #000000, #0a0514);
-            background-size: 400% 400%; /* Make gradient large for smooth animation */
-            animation: moveGradient 30s ease infinite; /* Apply slow animation */
+            background-size: 400% 400%;
+            animation: moveGradient 30s ease infinite;
             color: #fff;
             overflow-x: hidden;
         }
 
-        /* Header Styling - Same as before (sticky) */
         header {
             display: flex;
             justify-content: space-between;
@@ -31,9 +34,10 @@
             padding: 20px 50px;
             position: sticky;
             top: 0;
-            background-color: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(10px);
+            background-color: rgba(0, 0, 0, 0.7); /* Slightly less opaque for a softer look */
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
             z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Subtle border for definition */
         }
 
         .logo { font-size: 24px; font-weight: bold; }
@@ -43,9 +47,10 @@
         nav ul li a:hover { color: #fff; }
         .demo-button {
             background-color: transparent; color: #fff; border: 1px solid #fff; padding: 10px 20px;
-            border-radius: 5px; cursor: pointer; font-size: 16px; transition: background-color 0.3s ease, color 0.3s ease;
+            border-radius: 5px; cursor: pointer; font-size: 16px;
+            transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
         }
-        .demo-button:hover { background-color: #fff; color: #000; }
+        .demo-button:hover { background-color: #fff; color: #000; transform: translateY(-2px); }
 
         /* Product Section Styling */
         .product-section {
@@ -54,32 +59,38 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            min-height: 70vh;
+            min-height: 80vh; /* Increased height for a more spacious feel */
             text-align: center;
-            padding: 80px 20px; /* Increased padding */
-            margin-bottom: 20px; /* Slightly less margin */
+            padding: 80px 20px;
             overflow: hidden;
             z-index: 1;
         }
 
-        /* Subtle background effect using pseudo-element */
+        /* --- ENHANCEMENT: Interactive, Parallax Background Glow --- */
         .product-section::before {
             content: '';
             position: absolute;
-            top: 0;
+            top: -20%; /* Start higher for parallax effect */
             left: 0;
             width: 100%;
-            height: 100%;
-            opacity: 0.07; /* Slightly increased opacity for subtle visibility */
+            height: 140%; /* Taller for parallax movement */
+            opacity: 0.1;
             background-size: cover;
-            background-position: center center;
+            /* Use CSS variables for mouse tracking and parallax */
+            background-position: var(--mouse-x, 50%) var(--scroll-y, 50%);
             z-index: -1;
-            /* Radial gradient applied via ID, spreading further */
-            background-image: radial-gradient(ellipse at center, var(--product-glow-color, #555) 0%, transparent 65%);
-            filter: blur(5px); /* Add a slight blur to the glow */
+            /* Gradient now follows the mouse; spreads further */
+            background-image: radial-gradient(ellipse 60% 80% at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--product-glow-color, #555) 0%, transparent 70%);
+            filter: blur(10px);
+            /* Smooth transition for mouse movement and parallax scroll */
+            transition: background-position 0.1s linear, opacity 0.5s ease;
         }
 
-        /* Assigning specific glow colors using CSS variables */
+        .product-section:hover::before {
+            opacity: 0.15; /* Slightly brighten glow on hover */
+        }
+
+        /* Assigning specific glow colors (unchanged) */
         #thermosolver-section { --product-glow-color: #ff6b3b; }
         #stressmaster-section { --product-glow-color: #4ca1af; }
         #mechmotion-section { --product-glow-color: #a569bd; }
@@ -89,45 +100,48 @@
         #robopilot-section { --product-glow-color: #48c9b0; }
         #matsci-section { --product-glow-color: #bdc3c7; }
         #enginetune-section { --product-glow-color: #e67e22; }
-        #mesh-mind-section { --product-glow-color: #5dade2; } /* Changed ID and color */
+        #mesh-mind-section { --product-glow-color: #5dade2; }
 
+        .product-title, .product-description, .learn-more-button {
+            /* ENHANCEMENT: Use custom easing and add will-change for performance */
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s var(--animation-timing-apple), transform 1s var(--animation-timing-apple);
+            will-change: opacity, transform;
+        }
 
         .product-title {
-            font-size: 3rem;
+            font-size: 3.5rem; /* Slightly larger for more impact */
             line-height: 1.2;
             margin-bottom: 20px;
             max-width: 800px;
-            opacity: 0;
-            transform: translateY(50px);
-            transition: opacity 1s ease, transform 1s ease;
+            text-shadow: 0 0 15px rgba(0,0,0,0.5); /* Add text shadow for readability */
         }
 
         .product-description {
-            font-size: 1.1rem;
+            font-size: 1.2rem; /* Larger font size */
             color: #ccc;
             max-width: 600px;
             margin-bottom: 30px;
-            opacity: 0;
-            transform: translateY(50px);
-            transition: opacity 1s ease 0.3s, transform 1s ease 0.3s;
+            transition-delay: 0.2s; /* Staggered delay */
         }
 
         .learn-more-button {
-            background-color: #fff; color: #000; border: none; padding: 10px 25px;
-            border-radius: 5px; cursor: pointer; font-size: 15px; font-weight: bold;
+            background-color: #fff; color: #000; border: none; padding: 12px 30px; /* Larger button */
+            border-radius: 5px; cursor: pointer; font-size: 16px; font-weight: bold;
             display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
-            transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease; /* Added transform transition */
-            opacity: 0; transform: translateY(50px);
-            transition: opacity 1s ease 0.6s, transform 1s ease 0.6s;
+            transition-property: background-color, color, transform, box-shadow; /* Animate box-shadow */
+            transition-duration: 0.3s;
+            transition-delay: 0.4s; /* Staggered delay */
         }
 
         .learn-more-button:hover {
             background-color: #ddd;
-            transform: translateY(-2px); /* Subtle lift on hover */
+            transform: translateY(-3px); /* More lift on hover */
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); /* Add shadow on hover for depth */
         }
         .learn-more-button i { font-size: 0.9em; }
 
-        /* Animation Classes */
         .animate-in .product-title,
         .animate-in .product-description,
         .animate-in .learn-more-button {
@@ -135,17 +149,13 @@
             transform: translateY(0);
         }
 
-        /* Responsive Design */
         @media (max-width: 768px) {
-            header {
-                padding: 15px 20px; position: static; background-color: #000; backdrop-filter: none;
-            }
-            nav ul { margin-top: 15px; flex-direction: column; align-items: center; }
-            nav ul li { margin: 10px 0; }
-            .product-section { min-height: 50vh; padding: 40px 15px; }
-            .product-title { font-size: 2rem; }
-            .product-description { font-size: 0.9rem; }
-            .product-section::before { opacity: 0.05; filter: blur(3px); } /* Adjust for mobile */
+            header { padding: 15px 20px; flex-direction: column; gap: 15px; }
+            nav ul { margin: 0; flex-direction: row; flex-wrap: wrap; justify-content: center; }
+            nav ul li { margin: 5px 10px; }
+            .product-section { min-height: 60vh; padding: 60px 15px; }
+            .product-title { font-size: 2.5rem; }
+            .product-description { font-size: 1rem; }
         }
     </style>
 </head>
@@ -165,7 +175,6 @@
         <button class="demo-button">Request a Demo</button>
     </header>
 
-    <!-- Products -->
     <section class="product-section" id="thermosolver-section">
         <h1 class="product-title">ThermoSolver</h1>
         <p class="product-description">
@@ -247,8 +256,8 @@
         <a href="#" class="learn-more-button">Learn more <i class="fas fa-arrow-right"></i></a>
     </section>
 
-    <section class="product-section" id="mesh-mind-section"> <!-- Changed ID -->
-        <h1 class="product-title">MeshMind AI</h1> <!-- Changed Name -->
+    <section class="product-section" id="mesh-mind-section">
+        <h1 class="product-title">MeshMind AI</h1>
         <p class="product-description">
             Streamline your Finite Element Analysis workflows. MeshMind AI intelligently assists with mesh generation,
             interprets simulation results, and suggests design improvements based on FEA insights.
@@ -257,21 +266,62 @@
     </section>
 
     <script>
-        // JavaScript for scroll animation remains the same
         document.addEventListener('DOMContentLoaded', function() {
             const productSections = document.querySelectorAll('.product-section');
+            // --- ENHANCEMENT: Accessibility check for reduced motion ---
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-            function checkScroll() {
-                productSections.forEach(section => {
-                    const sectionTop = section.getBoundingClientRect().top;
-                    const windowHeight = window.innerHeight;
-                    if (sectionTop < windowHeight * 0.85) { // Slightly adjusted trigger point
-                        section.classList.add('animate-in');
+            // --- ENHANCEMENT: Use IntersectionObserver for performant scroll animations ---
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-in');
                     }
                 });
+            }, {
+                threshold: 0.2 // Trigger when 20% of the section is visible
+            });
+
+            productSections.forEach(section => {
+                observer.observe(section);
+
+                // --- ENHANCEMENT: Interactive mouse-tracking glow effect ---
+                if (!prefersReducedMotion) {
+                    section.addEventListener('mousemove', (e) => {
+                        const rect = section.getBoundingClientRect();
+                        const x = e.clientX - rect.left;
+                        const y = e.clientY - rect.top;
+
+                        // Update CSS variables for the glow's position
+                        section.style.setProperty('--mouse-x', `${(x / rect.width) * 100}%`);
+                        section.style.setProperty('--mouse-y', `${(y / rect.height) * 100}%`);
+                    });
+
+                     section.addEventListener('mouseleave', () => {
+                        // Reset to center when mouse leaves
+                        section.style.setProperty('--mouse-x', `50%`);
+                        section.style.setProperty('--mouse-y', `50%`);
+                    });
+                }
+            });
+
+            // --- ENHANCEMENT: Parallax effect for the background glow ---
+            if (!prefersReducedMotion) {
+                const handleParallax = () => {
+                    productSections.forEach(section => {
+                        const rect = section.getBoundingClientRect();
+                        // Only calculate for sections in/near the viewport
+                        if (rect.top < window.innerHeight && rect.bottom > 0) {
+                            const scrollPercent = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
+                            // Move the background Y position based on scroll. Starts at 20%, ends at 80%.
+                            const yPos = 20 + scrollPercent * 60;
+                            section.style.setProperty('--scroll-y', `${yPos}%`);
+                        }
+                    });
+                };
+                window.addEventListener('scroll', handleParallax, { passive: true });
+                handleParallax(); // Initial call
             }
-            window.addEventListener('scroll', checkScroll);
-            checkScroll();
         });
     </script>
 </body>
